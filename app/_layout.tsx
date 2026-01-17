@@ -1,24 +1,39 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { View, StyleSheet, StatusBar } from 'react-native';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <>
+      <StatusBar barStyle="light-content" />
+      <View style={styles.container}>
+        <Stack
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#0f172a', // Slate 900
+            },
+            headerTintColor: '#fff',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+            contentStyle: {
+              backgroundColor: '#0f172a',
+            },
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="index" options={{ title: 'AI Photo Tool' }} />
+          <Stack.Screen name="camera" options={{ title: 'Camera', presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="editor" options={{ title: 'Edit Photo' }} />
+          <Stack.Screen name="result" options={{ title: 'Your Photo' }} />
+        </Stack>
+      </View>
+    </>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0f172a',
+  },
+});
