@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { View, Text, StyleSheet, Image, TouchableOpacity, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Home, Share as ShareIcon, Download, Check } from 'lucide-react-native';

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { Camera, Image as ImageIcon, Briefcase, FileText } from 'lucide-react-native';

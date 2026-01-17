@@ -1,4 +1,4 @@
-# AI Photo Tool
+# LensLogic
 
 A cross-platform mobile application built with **Expo (React Native)**.
 This app provides tools for creating Passport photos, Product shots, and YouTube thumbnails using simulated AI processing.
